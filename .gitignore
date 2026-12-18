@@ -6,8 +6,8 @@ node_modules/
 out/
 tsconfig.tsbuildinfo
 
-# Local dev runtime state & logs (never commit user/session state)
-data/
+# Local dev runtime state & logs (never commit root /data/ user/session state)
+/data/
 *.log
 
 # Environment secrets
