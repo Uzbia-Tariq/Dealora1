@@ -1,0 +1,289 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Brand {
+  slug                   String            @id
+  name                   String
+  monogram               String
+  accentHex              String            @map("accent_hex")
+  tagline                String
+  description            String
+  officialWebsite        String            @map("official_website")
+  headquarters           String
+  foundedYear            Int               @map("founded_year")
+  categories             String[]          @default([])
+  feedType               String            @map("feed_type")
+  refreshIntervalMinutes Int               @map("refresh_interval_minutes")
+  lastSyncedAt           DateTime          @map("last_synced_at") @db.Timestamptz
+  lastSuccessfulSyncAt   DateTime?         @map("last_successful_sync_at") @db.Timestamptz
+  consecutiveFailures    Int               @default(0) @map("consecutive_failures")
+  connectorHealth        String            @map("connector_health")
+  rateLimitPolicy        String            @map("rate_limit_policy")
+  supportsRealtimeEvents Boolean           @default(false) @map("supports_realtime_events")
+  verificationRate       Int               @map("verification_rate")
+  dataOrigin             String            @default("dev_seed") @map("data_origin")
+  updatedAt              DateTime          @default(now()) @map("updated_at") @db.Timestamptz
+  offers                 Offer[]
+  products               Product[]
+  liveEvents             LiveUpdateEvent[]
+  syncLogs               SyncRunLog[]
+  followers              FollowedBrand[]
+
+  @@map("brands")
+}
+
+model Offer {
+  id                  String    @id
+  brandSlug           String    @map("brand_slug")
+  sourceBrand         String    @map("source_brand")
+  title               String
+  summary             String
+  offerType           String    @map("offer_type")
+  discountPercent     Int?      @map("discount_percent")
+  flatDiscountPkr     Int?      @map("flat_discount_pkr")
+  promoCode           String?   @map("promo_code")
+  bankOrWalletPartner String?   @map("bank_or_wallet_partner")
+  minSpendPkr         Int?      @map("min_spend_pkr")
+  conditions          String
+  sourceUrl           String    @map("source_url")
+  discoveredAt        DateTime  @map("discovered_at") @db.Timestamptz
+  lastVerifiedAt      DateTime  @map("last_verified_at") @db.Timestamptz
+  expiresAt           DateTime? @map("expires_at") @db.Timestamptz
+  verificationStatus  String    @map("verification_status")
+  isExclusive         Boolean   @default(false) @map("is_exclusive")
+  isFeaturedSale      Boolean   @default(false) @map("is_featured_sale")
+  collectionName      String?   @map("collection_name")
+  categories          String[]  @default([])
+  dataOrigin          String    @default("dev_seed") @map("data_origin")
+  updatedAt           DateTime  @default(now()) @map("updated_at") @db.Timestamptz
+  brand               Brand     @relation(fields: [brandSlug], references: [slug], onDelete: Cascade)
+  products            Product[]
+
+  @@index([brandSlug, verificationStatus], map: "offers_brand_status_idx")
+  @@map("offers")
+}
+
+model Product {
+  id                 String                @id
+  sku                String
+  brandSlug          String                @map("brand_slug")
+  brandName          String                @map("brand_name")
+  title              String
+  slug               String
+  description        String
+  categorySlug       String                @map("category_slug")
+  subcategorySlug    String                @map("subcategory_slug")
+  gender             String
+  currentPricePkr    Int                   @map("current_price_pkr")
+  originalPricePkr   Int                   @map("original_price_pkr")
+  discountPercent    Int                   @default(0) @map("discount_percent")
+  availability       String
+  isNewArrival       Boolean               @default(false) @map("is_new_arrival")
+  seasonTag          String?               @map("season_tag")
+  collectionName     String?               @map("collection_name")
+  offerId            String?               @map("offer_id")
+  offerType          String?               @map("offer_type")
+  verificationStatus String                @map("verification_status")
+  dataOrigin         String                @default("dev_seed") @map("data_origin")
+  sourceUrl          String                @map("source_url")
+  imageUrl           String?               @map("image_url")
+  discoveredAt       DateTime              @map("discovered_at") @db.Timestamptz
+  lastUpdatedAt      DateTime              @map("last_updated_at") @db.Timestamptz
+  lastVerifiedAt     DateTime              @map("last_verified_at") @db.Timestamptz
+  expiresAt          DateTime?             @map("expires_at") @db.Timestamptz
+  returningToStockAt DateTime?             @map("returning_to_stock_at") @db.Timestamptz
+  imagePalette       Json                  @default("{}") @map("image_palette")
+  imageLabel         String                @map("image_label")
+  attributes         Json                  @default("{}")
+  baseViews          Int                   @default(0) @map("base_views")
+  baseSaves          Int                   @default(0) @map("base_saves")
+  comparableGroupId  String?               @map("comparable_group_id")
+  brand              Brand                 @relation(fields: [brandSlug], references: [slug], onDelete: Cascade)
+  offer              Offer?                @relation(fields: [offerId], references: [id], onDelete: SetNull)
+  priceHistory       ProductPriceHistory[]
+  wishlists          Wishlist[]
+  priceAlerts        PriceAlert[]
+  analytics          ProductAnalytics?
+
+  @@unique([brandSlug, sku])
+  @@index([categorySlug, subcategorySlug, verificationStatus, currentPricePkr], map: "products_discovery_idx")
+  @@index([brandSlug, lastUpdatedAt(sort: Desc)], map: "products_brand_idx")
+  @@map("products")
+}
+
+model ProductPriceHistory {
+  id           BigInt   @id @default(autoincrement())
+  productId    String   @map("product_id")
+  recordedDate DateTime @map("recorded_date") @db.Date
+  pricePkr     Int      @map("price_pkr")
+  note         String?
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz
+  product      Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId, recordedDate(sort: Desc)], map: "product_price_history_prod_idx")
+  @@map("product_price_history")
+}
+
+model LiveUpdateEvent {
+  id                 String   @id
+  occurredAt         DateTime @map("occurred_at") @db.Timestamptz
+  eventType          String   @map("event_type")
+  label              String
+  brandSlug          String   @map("brand_slug")
+  brandName          String   @map("brand_name")
+  title              String
+  detail             String
+  targetHref         String   @map("target_href")
+  verificationStatus String   @map("verification_status")
+  sourceNote         String   @map("source_note")
+  brand              Brand    @relation(fields: [brandSlug], references: [slug], onDelete: Cascade)
+
+  @@index([occurredAt(sort: Desc)], map: "live_update_events_time_idx")
+  @@map("live_update_events")
+}
+
+model SyncRunLog {
+  id                 String   @id
+  brandSlug          String   @map("brand_slug")
+  brandName          String   @map("brand_name")
+  startedAt          DateTime @map("started_at") @db.Timestamptz
+  completedAt        DateTime @map("completed_at") @db.Timestamptz
+  status             String
+  productsChecked    Int      @default(0) @map("products_checked")
+  productsUpdated    Int      @default(0) @map("products_updated")
+  priceDropsDetected Int      @default(0) @map("price_drops_detected")
+  offersVerified     Int      @default(0) @map("offers_verified")
+  offersExpired      Int      @default(0) @map("offers_expired")
+  duplicatesSkipped  Int      @default(0) @map("duplicates_skipped")
+  attempts           Int      @default(1)
+  message            String
+  brand              Brand    @relation(fields: [brandSlug], references: [slug], onDelete: Cascade)
+
+  @@index([completedAt(sort: Desc)], map: "sync_run_logs_time_idx")
+  @@map("sync_run_logs")
+}
+
+model User {
+  id            String         @id
+  name          String
+  email         String         @unique
+  passwordHash  String         @map("password_hash")
+  role          String         @default("shopper")
+  tokenVersion  Int            @default(1) @map("token_version")
+  createdAt     DateTime       @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt     DateTime       @default(now()) @map("updated_at") @db.Timestamptz
+  sessions      UserSession[]
+  wishlists     Wishlist[]
+  followed      FollowedBrand[]
+  priceAlerts   PriceAlert[]
+  notifications Notification[]
+
+  @@map("users")
+}
+
+model UserSession {
+  id           String    @id
+  userId       String    @map("user_id")
+  tokenVersion Int       @map("token_version")
+  expiresAt    DateTime  @map("expires_at") @db.Timestamptz
+  revokedAt    DateTime? @map("revoked_at") @db.Timestamptz
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt(sort: Desc)], map: "user_sessions_user_idx")
+  @@map("user_sessions")
+}
+
+model Wishlist {
+  userId    String   @map("user_id")
+  productId String   @map("product_id")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@id([userId, productId])
+  @@index([userId], map: "wishlists_user_idx")
+  @@map("wishlists")
+}
+
+model FollowedBrand {
+  userId    String   @map("user_id")
+  brandSlug String   @map("brand_slug")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  brand     Brand    @relation(fields: [brandSlug], references: [slug], onDelete: Cascade)
+
+  @@id([userId, brandSlug])
+  @@index([userId], map: "followed_brands_user_idx")
+  @@map("followed_brands")
+}
+
+model PriceAlert {
+  id             String   @id
+  userId         String   @map("user_id")
+  productId      String   @map("product_id")
+  targetPricePkr Int      @map("target_price_pkr")
+  triggered      Boolean  @default(false)
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product        Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([userId], map: "price_alerts_user_idx")
+  @@map("price_alerts")
+}
+
+model Notification {
+  id        String   @id
+  userId    String   @map("user_id")
+  title     String
+  body      String
+  href      String
+  kind      String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt(sort: Desc)], map: "notifications_user_idx")
+  @@map("notifications")
+}
+
+model ProductAnalytics {
+  productId String   @id @map("product_id")
+  views     Int      @default(0)
+  saves     Int      @default(0)
+  updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@map("product_analytics")
+}
+
+model NewsletterSubscriber {
+  email     String   @id
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  @@map("newsletter_subscribers")
+}
+
+model PlatformMeta {
+  key       String   @id
+  value     String
+  updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz
+
+  @@map("platform_meta")
+}
+
+model SyncLock {
+  lockName   String   @id @map("lock_name")
+  ownerId    String   @map("owner_id")
+  acquiredAt DateTime @default(now()) @map("acquired_at") @db.Timestamptz
+  expiresAt  DateTime @map("expires_at") @db.Timestamptz
+
+  @@map("sync_locks")
+}

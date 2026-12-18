@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background-color: #faf9f6;
+  color: #0f1419;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@layer utilities {
+  .editorial-card {
+    @apply rounded-2xl border border-stone-200/80 bg-white shadow-[0_1px_2px_rgba(15,20,25,0.04)] transition-all duration-200;
+  }
+  .editorial-card-hover {
+    @apply hover:border-stone-300 hover:shadow-[0_10px_28px_rgba(15,20,25,0.07)];
+  }
+}

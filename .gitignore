@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Next.js build & caches
+.next/
+out/
+tsconfig.tsbuildinfo
+
+# Local dev runtime state & logs (never commit user/session state)
+data/
+*.log
+
+# Environment secrets
+.env
+.env.local
+.env.*.local
+.env.production
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vercel/
