@@ -3,15 +3,16 @@ import { NextRequest, NextResponse } from "next/server";
 import { getPersistenceStatus, triggerBrandOrGlobalSync } from "@/lib/store";
 
 function isAuthorizedCron(req: NextRequest): boolean {
-  const configured = process.env.DEALORA_SYNC_CRON_SECRET?.trim();
-  if (!configured || configured.length < 24) return false;
+  const configured =
+    process.env.DEALORA_SYNC_CRON_SECRET?.trim() || process.env.CRON_SECRET?.trim();
+  if (!configured || configured.length < 16) return false;
   const authHeader = req.headers.get("authorization") ?? "";
   const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : "";
   if (!token || token.length !== configured.length) return false;
   return crypto.timingSafeEqual(Buffer.from(token), Buffer.from(configured));
 }
 
-export async function POST(req: NextRequest) {
+async function handleCronSync(req: NextRequest) {
   if (!isAuthorizedCron(req)) {
     return NextResponse.json({ error: "Unauthorized scheduled sync trigger." }, { status: 401 });
   }
@@ -30,4 +31,13 @@ export async function POST(req: NextRequest) {
     rateLimitedConnectors: result.logs.filter((l) => l.status === "rate_limited").length,
     lastGlobalSyncAt: result.lastGlobalSyncAt,
   });
+}
+
+// Vercel Cron invokes GET; external schedulers/workers invoke POST
+export async function GET(req: NextRequest) {
+  return handleCronSync(req);
+}
+
+export async function POST(req: NextRequest) {
+  return handleCronSync(req);
 }

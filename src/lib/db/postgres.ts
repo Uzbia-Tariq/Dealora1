@@ -20,18 +20,29 @@ const globalForPg = globalThis as unknown as {
   __dealoraPgMigrated?: boolean;
 };
 
+function getPostgresConnectionString(): string | undefined {
+  return (
+    process.env.DATABASE_URL?.trim() ||
+    process.env.POSTGRES_PRISMA_URL?.trim() ||
+    process.env.POSTGRES_URL?.trim() ||
+    undefined
+  );
+}
+
 export function isPostgresConfigured(): boolean {
-  return Boolean(process.env.DATABASE_URL?.trim());
+  return Boolean(getPostgresConnectionString());
 }
 
 export function getPool(): Pool {
-  if (!isPostgresConfigured()) {
+  const connStr = getPostgresConnectionString();
+  if (!connStr) {
     throw new Error("DATABASE_URL is not configured.");
   }
   if (!globalForPg.__dealoraPgPool) {
-    const connStr = process.env.DATABASE_URL!.trim();
     const needsSsl =
       connStr.includes("supabase") ||
+      connStr.includes("prisma-data.net") ||
+      connStr.includes("vercel-storage") ||
       connStr.includes("sslmode=require") ||
       process.env.PGSSLMODE === "require";
     globalForPg.__dealoraPgPool = new Pool({
