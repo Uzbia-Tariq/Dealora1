@@ -416,7 +416,7 @@ export function CatalogExplorer({
               e.preventDefault();
               updateFilters({ q: queryInput.trim() || undefined });
             }}
-            className="flex flex-1 items-center gap-2 rounded-2xl border border-stone-200 bg-white px-4 py-2 shadow-xs focus-within:border-jade-600"
+            className="flex flex-1 items-center gap-2 rounded-2xl border border-stone-200 bg-white px-4 py-2 shadow-sm focus-within:border-jade-600"
           >
             <Search className="h-4 w-4 text-slateMuted shrink-0" />
             <input

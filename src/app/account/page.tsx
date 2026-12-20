@@ -71,7 +71,7 @@ export default function AccountPage() {
                 setError(null);
               }}
               className={`flex-1 rounded-lg py-2 ${
-                mode === "login" ? "bg-white text-ink shadow-xs" : "text-slateMuted"
+                mode === "login" ? "bg-white text-ink shadow-sm" : "text-slateMuted"
               }`}
             >
               Sign In
@@ -83,7 +83,7 @@ export default function AccountPage() {
                 setError(null);
               }}
               className={`flex-1 rounded-lg py-2 ${
-                mode === "register" ? "bg-white text-ink shadow-xs" : "text-slateMuted"
+                mode === "register" ? "bg-white text-ink shadow-sm" : "text-slateMuted"
               }`}
             >
               Create Account

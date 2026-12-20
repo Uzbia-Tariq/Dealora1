@@ -33,6 +33,7 @@ export const PRODUCTS: ProductRecord[] = [
     lastUpdatedAt: "2026-12-17T16:40:00.000Z",
     lastVerifiedAt: "2026-12-17T17:12:00.000Z",
     expiresAt: "2026-12-22T18:59:59.000Z",
+    imageUrl: "/images/rust-khaddar.jpg",
     imagePalette: { bg: "#F4E7E1", accent: "#A3461E", pattern: "weave" },
     imageLabel: "Women · Stitched",
     attributes: {
@@ -76,6 +77,7 @@ export const PRODUCTS: ProductRecord[] = [
     lastUpdatedAt: "2026-12-17T17:08:00.000Z",
     lastVerifiedAt: "2026-12-17T17:08:00.000Z",
     expiresAt: "2026-12-18T18:59:59.000Z",
+    imageUrl: "/images/sage-dress.jpg",
     imagePalette: { bg: "#E7EFEA", accent: "#0D6E52", pattern: "botanical" },
     imageLabel: "Women · Dresses",
     attributes: {
@@ -118,6 +120,7 @@ export const PRODUCTS: ProductRecord[] = [
     lastUpdatedAt: "2026-12-17T15:30:00.000Z",
     lastVerifiedAt: "2026-12-17T17:04:00.000Z",
     expiresAt: "2026-12-24T18:59:59.000Z",
+    imageUrl: "/images/navy-karandi.jpg",
     imagePalette: { bg: "#E8ECF2", accent: "#1E3A5F", pattern: "geometric" },
     imageLabel: "Women · Stitched",
     attributes: {
@@ -162,6 +165,7 @@ export const PRODUCTS: ProductRecord[] = [
     lastUpdatedAt: "2026-12-17T17:10:00.000Z",
     lastVerifiedAt: "2026-12-17T17:12:00.000Z",
     expiresAt: "2026-12-22T18:59:59.000Z",
+    imageUrl: "/images/wool-shawl.jpg",
     imagePalette: { bg: "#F5ECE2", accent: "#7B3F24", pattern: "weave" },
     imageLabel: "Women · Unstitched",
     attributes: {
@@ -200,6 +204,7 @@ export const PRODUCTS: ProductRecord[] = [
     lastUpdatedAt: "2026-12-17T16:30:00.000Z",
     lastVerifiedAt: "2026-12-17T16:30:00.000Z",
     expiresAt: null,
+    imageUrl: "/images/velvet-pret.jpg",
     imagePalette: { bg: "#EFE8EE", accent: "#4A2C40", pattern: "botanical" },
     imageLabel: "Women · Luxury Pret",
     attributes: {
@@ -242,6 +247,7 @@ export const PRODUCTS: ProductRecord[] = [
     lastUpdatedAt: "2026-12-17T17:08:00.000Z",
     lastVerifiedAt: "2026-12-17T17:08:00.000Z",
     expiresAt: "2026-12-18T18:59:59.000Z",
+    imageUrl: "/images/sand-coord.jpg",
     imagePalette: { bg: "#F2ECE1", accent: "#6B5B3E", pattern: "stripe" },
     imageLabel: "Women · Co-Ord Sets",
     attributes: {
@@ -283,6 +289,7 @@ export const PRODUCTS: ProductRecord[] = [
     lastUpdatedAt: "2026-12-17T14:20:00.000Z",
     lastVerifiedAt: "2026-12-17T17:04:00.000Z",
     expiresAt: "2026-12-24T18:59:59.000Z",
+    imageUrl: "/images/navy-karandi.jpg",
     imagePalette: { bg: "#ECEAE7", accent: "#2C3539", pattern: "minimal" },
     imageLabel: "Women · Abayas",
     attributes: {
@@ -326,6 +333,7 @@ export const PRODUCTS: ProductRecord[] = [
     lastUpdatedAt: "2026-12-17T17:20:00.000Z",
     lastVerifiedAt: "2026-12-17T17:22:00.000Z",
     expiresAt: "2026-12-20T18:59:59.000Z",
+    imageUrl: "/images/forest-hoodie.jpg",
     imagePalette: { bg: "#E6ECE8", accent: "#0A5841", pattern: "minimal" },
     imageLabel: "Men · Hoodies",
     attributes: {
@@ -368,6 +376,7 @@ export const PRODUCTS: ProductRecord[] = [
     lastUpdatedAt: "2026-12-17T17:10:00.000Z",
     lastVerifiedAt: "2026-12-17T17:10:00.000Z",
     expiresAt: "2026-12-25T18:59:59.000Z",
+    imageUrl: "/images/puffer-jacket.jpg",
     imagePalette: { bg: "#E7EAEB", accent: "#2F3E46", pattern: "geometric" },
     imageLabel: "Men · Jackets",
     attributes: {
@@ -408,6 +417,7 @@ export const PRODUCTS: ProductRecord[] = [
     lastUpdatedAt: "2026-12-17T17:22:00.000Z",
     lastVerifiedAt: "2026-12-17T17:22:00.000Z",
     expiresAt: null,
+    imageUrl: "/images/puffer-jacket.jpg",
     imagePalette: { bg: "#E3E9F1", accent: "#1F4E5F", pattern: "stripe" },
     imageLabel: "Men · Jeans",
     attributes: {
@@ -448,6 +458,7 @@ export const PRODUCTS: ProductRecord[] = [
     lastUpdatedAt: "2026-12-17T17:10:00.000Z",
     lastVerifiedAt: "2026-12-17T17:10:00.000Z",
     expiresAt: null,
+    imageUrl: "/images/sand-coord.jpg",
     imagePalette: { bg: "#F1EDE3", accent: "#6B5B3E", pattern: "minimal" },
     imageLabel: "Men · Trousers",
     attributes: {
@@ -489,6 +500,7 @@ export const PRODUCTS: ProductRecord[] = [
     lastUpdatedAt: "2026-12-17T16:45:00.000Z",
     lastVerifiedAt: "2026-12-17T16:45:00.000Z",
     expiresAt: "2026-12-21T18:59:59.000Z",
+    imageUrl: "/images/charcoal-shalwar.jpg",
     imagePalette: { bg: "#E9ECEE", accent: "#2C3539", pattern: "weave" },
     imageLabel: "Men · Formal Wear",
     attributes: {
@@ -531,6 +543,7 @@ export const PRODUCTS: ProductRecord[] = [
     lastUpdatedAt: "2026-12-17T16:58:00.000Z",
     lastVerifiedAt: "2026-12-17T16:58:00.000Z",
     expiresAt: "2026-12-23T18:59:59.000Z",
+    imageUrl: "/images/forest-hoodie.jpg",
     imagePalette: { bg: "#F2E6EA", accent: "#7A3E48", pattern: "weave" },
     imageLabel: "Men · Winter Wear",
     attributes: {
@@ -575,6 +588,7 @@ export const PRODUCTS: ProductRecord[] = [
     lastUpdatedAt: "2026-12-17T17:18:00.000Z",
     lastVerifiedAt: "2026-12-17T17:18:00.000Z",
     expiresAt: "2026-12-26T18:59:59.000Z",
+    imageUrl: "/images/charcoal-shalwar.jpg",
     imagePalette: { bg: "#E7ECF2", accent: "#1E3A5F", pattern: "geometric" },
     imageLabel: "Men · Formal Wear",
     attributes: {
@@ -617,6 +631,7 @@ export const PRODUCTS: ProductRecord[] = [
     lastUpdatedAt: "2026-12-17T17:15:00.000Z",
     lastVerifiedAt: "2026-12-17T17:15:00.000Z",
     expiresAt: "2026-12-23T18:59:59.000Z",
+    imageUrl: "/images/chalk-sneakers.jpg",
     imagePalette: { bg: "#F4F3EF", accent: "#C2592B", pattern: "minimal" },
     imageLabel: "Footwear · Sneakers",
     attributes: {
@@ -658,6 +673,7 @@ export const PRODUCTS: ProductRecord[] = [
     lastUpdatedAt: "2026-12-17T16:50:00.000Z",
     lastVerifiedAt: "2026-12-17T16:50:00.000Z",
     expiresAt: null,
+    imageUrl: "/images/chalk-sneakers.jpg",
     imagePalette: { bg: "#F4ECEC", accent: "#B8292F", pattern: "stripe" },
     imageLabel: "Footwear · Sneakers",
     attributes: {
@@ -699,6 +715,7 @@ export const PRODUCTS: ProductRecord[] = [
     lastUpdatedAt: "2026-12-17T17:20:00.000Z",
     lastVerifiedAt: "2026-12-17T17:22:00.000Z",
     expiresAt: null,
+    imageUrl: "/images/chalk-sneakers.jpg",
     imagePalette: { bg: "#ECEEE8", accent: "#3D6B4F", pattern: "geometric" },
     imageLabel: "Footwear · Sneakers",
     attributes: {
@@ -740,6 +757,7 @@ export const PRODUCTS: ProductRecord[] = [
     lastUpdatedAt: "2026-12-17T16:50:00.000Z",
     lastVerifiedAt: "2026-12-17T16:50:00.000Z",
     expiresAt: null,
+    imageUrl: "/images/cognac-derby.jpg",
     imagePalette: { bg: "#F2EAE4", accent: "#5C3D2E", pattern: "minimal" },
     imageLabel: "Footwear · Formal Shoes",
     attributes: {
@@ -780,6 +798,7 @@ export const PRODUCTS: ProductRecord[] = [
     lastUpdatedAt: "2026-12-17T17:02:00.000Z",
     lastVerifiedAt: "2026-12-17T17:02:00.000Z",
     expiresAt: "2026-12-19T18:59:59.000Z",
+    imageUrl: "/images/gold-heels.jpg",
     imagePalette: { bg: "#F4ECEF", accent: "#9A3459", pattern: "minimal" },
     imageLabel: "Footwear · Heels",
     attributes: {
@@ -820,6 +839,7 @@ export const PRODUCTS: ProductRecord[] = [
     lastUpdatedAt: "2026-12-17T17:15:00.000Z",
     lastVerifiedAt: "2026-12-17T17:15:00.000Z",
     expiresAt: "2026-12-19T18:59:59.000Z",
+    imageUrl: "/images/gold-heels.jpg",
     imagePalette: { bg: "#F7F3EC", accent: "#C2592B", pattern: "weave" },
     imageLabel: "Footwear · Flats",
     attributes: {
@@ -860,6 +880,7 @@ export const PRODUCTS: ProductRecord[] = [
     lastUpdatedAt: "2026-12-17T17:00:00.000Z",
     lastVerifiedAt: "2026-12-17T17:15:00.000Z",
     expiresAt: null,
+    imageUrl: "/images/chalk-sneakers.jpg",
     imagePalette: { bg: "#EAECED", accent: "#2F3E46", pattern: "stripe" },
     imageLabel: "Footwear · Sports Shoes",
     attributes: {
@@ -902,6 +923,7 @@ export const PRODUCTS: ProductRecord[] = [
     lastUpdatedAt: "2026-12-17T17:18:00.000Z",
     lastVerifiedAt: "2026-12-17T17:18:00.000Z",
     expiresAt: "2026-12-26T18:59:59.000Z",
+    imageUrl: "/images/satin-bedding.jpg",
     imagePalette: { bg: "#F4F2EE", accent: "#0D6E52", pattern: "stripe" },
     imageLabel: "Home · Bedsheets",
     attributes: {
@@ -942,6 +964,7 @@ export const PRODUCTS: ProductRecord[] = [
     lastUpdatedAt: "2026-12-17T16:40:00.000Z",
     lastVerifiedAt: "2026-12-17T16:40:00.000Z",
     expiresAt: "2026-12-28T18:59:59.000Z",
+    imageUrl: "/images/satin-bedding.jpg",
     imagePalette: { bg: "#EAF2EC", accent: "#3D6B4F", pattern: "botanical" },
     imageLabel: "Beauty · Skincare",
     attributes: {
@@ -980,6 +1003,7 @@ export const PRODUCTS: ProductRecord[] = [
     lastUpdatedAt: "2026-12-17T16:45:00.000Z",
     lastVerifiedAt: "2026-12-17T16:45:00.000Z",
     expiresAt: "2026-12-21T18:59:59.000Z",
+    imageUrl: "/images/maroon-handbag.jpg",
     imagePalette: { bg: "#F4EFE6", accent: "#B7791F", pattern: "minimal" },
     imageLabel: "Beauty · Fragrances",
     attributes: {
@@ -1018,6 +1042,7 @@ export const PRODUCTS: ProductRecord[] = [
     lastUpdatedAt: "2026-12-16T11:00:00.000Z",
     lastVerifiedAt: "2026-12-16T11:00:00.000Z",
     expiresAt: "2026-12-31T18:59:59.000Z",
+    imageUrl: "/images/cognac-derby.jpg",
     imagePalette: { bg: "#EFE8E2", accent: "#5C3D2E", pattern: "minimal" },
     imageLabel: "Bags & Acc · Wallets",
     attributes: {
@@ -1056,6 +1081,7 @@ export const PRODUCTS: ProductRecord[] = [
     lastUpdatedAt: "2026-12-17T17:02:00.000Z",
     lastVerifiedAt: "2026-12-17T17:02:00.000Z",
     expiresAt: "2026-12-19T18:59:59.000Z",
+    imageUrl: "/images/maroon-handbag.jpg",
     imagePalette: { bg: "#F3E8EC", accent: "#8E3B46", pattern: "geometric" },
     imageLabel: "Bags & Acc · Handbags",
     attributes: {
@@ -1094,6 +1120,7 @@ export const PRODUCTS: ProductRecord[] = [
     lastUpdatedAt: "2026-12-17T17:22:00.000Z",
     lastVerifiedAt: "2026-12-17T17:22:00.000Z",
     expiresAt: null,
+    imageUrl: "/images/forest-hoodie.jpg",
     imagePalette: { bg: "#E7ECF3", accent: "#1E3A5F", pattern: "stripe" },
     imageLabel: "Kids · Boys' Clothing",
     attributes: {
@@ -1134,6 +1161,7 @@ export const PRODUCTS: ProductRecord[] = [
     lastUpdatedAt: "2026-12-17T17:08:00.000Z",
     lastVerifiedAt: "2026-12-17T17:08:00.000Z",
     expiresAt: "2026-12-18T18:59:59.000Z",
+    imageUrl: "/images/rust-khaddar.jpg",
     imagePalette: { bg: "#F6EAEF", accent: "#9A3459", pattern: "botanical" },
     imageLabel: "Kids · Girls' Clothing",
     attributes: {
@@ -1173,6 +1201,7 @@ export const PRODUCTS: ProductRecord[] = [
     lastUpdatedAt: "2026-12-17T17:10:00.000Z",
     lastVerifiedAt: "2026-12-17T17:10:00.000Z",
     expiresAt: null,
+    imageUrl: "/images/puffer-jacket.jpg",
     imagePalette: { bg: "#ECEFE9", accent: "#3D6B4F", pattern: "weave" },
     imageLabel: "Men · Shirts",
     attributes: {
@@ -1214,6 +1243,7 @@ export const PRODUCTS: ProductRecord[] = [
     lastUpdatedAt: "2026-12-17T17:22:00.000Z",
     lastVerifiedAt: "2026-12-17T17:22:00.000Z",
     expiresAt: null,
+    imageUrl: "/images/forest-hoodie.jpg",
     imagePalette: { bg: "#F5F2EB", accent: "#2F3E46", pattern: "minimal" },
     imageLabel: "Men · T-Shirts",
     attributes: {
@@ -1255,6 +1285,7 @@ export const PRODUCTS: ProductRecord[] = [
     lastUpdatedAt: "2026-12-17T17:12:00.000Z",
     lastVerifiedAt: "2026-12-17T17:12:00.000Z",
     expiresAt: "2026-12-22T18:59:59.000Z",
+    imageUrl: "/images/satin-bedding.jpg",
     imagePalette: { bg: "#F5EAE4", accent: "#B5432A", pattern: "weave" },
     imageLabel: "Home · Towels",
     attributes: {
@@ -1293,6 +1324,7 @@ export const PRODUCTS: ProductRecord[] = [
     lastUpdatedAt: "2026-12-17T17:15:00.000Z",
     lastVerifiedAt: "2026-12-17T17:15:00.000Z",
     expiresAt: null,
+    imageUrl: "/images/cognac-derby.jpg",
     imagePalette: { bg: "#EFEAE4", accent: "#5C3D2E", pattern: "minimal" },
     imageLabel: "Footwear · Sandals",
     attributes: {
@@ -1333,6 +1365,7 @@ export const PRODUCTS: ProductRecord[] = [
     lastUpdatedAt: "2026-12-17T17:08:00.000Z",
     lastVerifiedAt: "2026-12-17T17:08:00.000Z",
     expiresAt: "2026-12-18T18:59:59.000Z",
+    imageUrl: "/images/wool-shawl.jpg",
     imagePalette: { bg: "#E4EFEA", accent: "#0D6E52", pattern: "weave" },
     imageLabel: "Women · Winter Wear",
     attributes: {
@@ -1374,6 +1407,7 @@ export const PRODUCTS: ProductRecord[] = [
     lastUpdatedAt: "2026-12-17T17:18:00.000Z",
     lastVerifiedAt: "2026-12-17T17:18:00.000Z",
     expiresAt: "2026-12-26T18:59:59.000Z",
+    imageUrl: "/images/sage-dress.jpg",
     imagePalette: { bg: "#EEF1F3", accent: "#0D6E52", pattern: "botanical" },
     imageLabel: "Women · Kurtas",
     attributes: {

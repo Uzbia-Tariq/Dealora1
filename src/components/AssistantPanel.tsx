@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Send, Sparkles, X } from "lucide-react";
 import { useDealora } from "@/components/DealoraProvider";
 import { formatPkr } from "@/lib/format";
@@ -13,6 +14,27 @@ const SAMPLE_PROMPTS = [
   "Compare Khaadi vs Sapphire current winter sales",
   "Which brands offer bank card or wallet discounts?",
 ];
+
+function renderFormattedText(text: string): React.ReactNode {
+  const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+      return (
+        <strong key={idx} className="font-semibold text-ink">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    if (part.startsWith("*") && part.endsWith("*") && part.length > 2) {
+      return (
+        <em key={idx} className="italic text-slateMuted">
+          {part.slice(1, -1)}
+        </em>
+      );
+    }
+    return <React.Fragment key={idx}>{part}</React.Fragment>;
+  });
+}
 
 export function AssistantPanel({ embedded = false }: { embedded?: boolean }) {
   const [input, setInput] = useState("");
@@ -59,8 +81,8 @@ export function AssistantPanel({ embedded = false }: { embedded?: boolean }) {
 
   return (
     <div
-      className={`flex flex-col rounded-2xl border border-stone-200 bg-white ${
-        embedded ? "shadow-sm" : "h-full"
+      className={`flex flex-col rounded-2xl border border-[#E5E1D8] bg-white ${
+        embedded ? "shadow-[0_12px_36px_-18px_rgba(17,18,20,0.14)]" : "h-full"
       }`}
     >
       <div className="flex items-center justify-between border-b border-stone-100 px-5 py-3.5">
@@ -107,13 +129,12 @@ export function AssistantPanel({ embedded = false }: { embedded?: boolean }) {
             className={`flex flex-col ${msg.role === "user" ? "items-end" : "items-start"}`}
           >
             <div
-              className={`max-w-[92%] rounded-2xl px-4 py-3 text-xs leading-relaxed whitespace-pre-line ${
-                msg.role === "user"
-                  ? "bg-ink text-white"
-                  : "border border-stone-200/80 bg-ivory text-ink"
-              }`}
+              className={`max-w-[92%] rounded-2xl px-4 py-3 text-xs leading-relaxed whitespace-pre-line ${msg.role === "user"
+                ? "bg-ink text-white"
+                : "border border-stone-200/80 bg-ivory text-ink"
+                }`}
             >
-              {msg.text}
+              {msg.role === "assistant" ? renderFormattedText(msg.text) : msg.text}
             </div>
 
             {msg.data && msg.data.picks.length > 0 && (
@@ -188,21 +209,40 @@ export function AssistantPanel({ embedded = false }: { embedded?: boolean }) {
 
 export function FloatingAssistantDrawer() {
   const { assistantOpen, setAssistantOpen } = useDealora();
-  if (!assistantOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-black/35 backdrop-blur-xs">
-      <div className="relative flex h-full w-full max-w-lg flex-col bg-ivory p-4 shadow-2xl">
-        <button
-          type="button"
+    <AnimatePresence>
+      {assistantOpen && (
+        <motion.div
+          key="assistant-backdrop"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.22 }}
           onClick={() => setAssistantOpen(false)}
-          className="absolute right-6 top-6 z-10 rounded-full border border-stone-200 bg-white p-1.5 text-ink hover:bg-stone-100"
-          aria-label="Close AI assistant"
+          className="fixed inset-0 z-50 flex justify-end bg-[#0C0D10]/45 backdrop-blur-sm"
         >
-          <X className="h-4 w-4" />
-        </button>
-        <AssistantPanel />
-      </div>
-    </div>
+          <motion.div
+            key="assistant-panel"
+            initial={{ x: "100%" }}
+            animate={{ x: 0 }}
+            exit={{ x: "100%" }}
+            transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+            onClick={(e) => e.stopPropagation()}
+            className="relative flex h-full w-full max-w-lg flex-col bg-ivory p-4 shadow-2xl"
+          >
+            <button
+              type="button"
+              onClick={() => setAssistantOpen(false)}
+              className="absolute right-6 top-6 z-10 rounded-full border border-[#E5E1D8] bg-white p-1.5 text-ink hover:bg-[#F0EDE6] transition"
+              aria-label="Close AI assistant"
+            >
+              <X className="h-4 w-4" />
+            </button>
+            <AssistantPanel />
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
