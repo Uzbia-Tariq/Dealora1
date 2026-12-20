@@ -19,6 +19,7 @@ export async function GET() {
     persistence: {
       ...persistence,
       postgresConnected: pgHealth?.connected ?? false,
+      postgresStatus: pgHealth ? (pgHealth.connected ? "connected" : "unreachable") : "not_configured",
     },
     lastGlobalSyncAt,
     brandsTotal: brands.length,

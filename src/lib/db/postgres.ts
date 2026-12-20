@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { Pool, PoolClient } from "pg";
+import { PRODUCTS } from "@/data/products";
 import {
   BrandRecord,
   LiveUpdateEvent,
@@ -83,7 +84,11 @@ export async function ensurePostgresSchema(): Promise<void> {
     const p = path.join(process.cwd(), "supabase", "migrations", file);
     if (fs.existsSync(p)) {
       const sql = fs.readFileSync(p, "utf8");
-      await pool.query(sql);
+      try {
+        await pool.query(sql);
+      } catch (err) {
+        console.error(`[DEALORA] Migration warning (${file}):`, err instanceof Error ? err.message : err);
+      }
     }
   }
   globalForPg.__dealoraPgMigrated = true;
@@ -199,12 +204,17 @@ function mapOfferRow(r: Record<string, unknown>): OfferRecord {
   };
 }
 
+const DEFAULT_IMAGE_BY_ID = new Map(
+  PRODUCTS.filter((p) => Boolean(p.imageUrl)).map((p) => [p.id, p.imageUrl!])
+);
+
 function mapProductRow(
   r: Record<string, unknown>,
   historyByProduct: Map<string, PricePoint[]>
 ): ProductRecord {
+  const id = r.id as string;
   return {
-    id: r.id as string,
+    id,
     sku: r.sku as string,
     brandSlug: r.brand_slug as string,
     brandName: r.brand_name as string,
@@ -217,7 +227,7 @@ function mapProductRow(
     currentPricePkr: r.current_price_pkr as number,
     originalPricePkr: r.original_price_pkr as number,
     discountPercent: r.discount_percent as number,
-    priceHistory: historyByProduct.get(r.id as string) ?? [],
+    priceHistory: historyByProduct.get(id) ?? [],
     availability: r.availability as ProductRecord["availability"],
     isNewArrival: Boolean(r.is_new_arrival),
     seasonTag: (r.season_tag as string | null) ?? undefined,
@@ -227,7 +237,7 @@ function mapProductRow(
     verificationStatus: r.verification_status as VerificationStatus,
     dataOrigin: r.data_origin as ProductRecord["dataOrigin"],
     sourceUrl: r.source_url as string,
-    imageUrl: (r.image_url as string | null) ?? undefined,
+    imageUrl: ((r.image_url as string | null)?.trim() || DEFAULT_IMAGE_BY_ID.get(id)) ?? undefined,
     discoveredAt: new Date(r.discovered_at as string).toISOString(),
     lastUpdatedAt: new Date(r.last_updated_at as string).toISOString(),
     lastVerifiedAt: new Date(r.last_verified_at as string).toISOString(),

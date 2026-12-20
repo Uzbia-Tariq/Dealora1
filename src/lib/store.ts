@@ -250,70 +250,63 @@ function mutateDevState<T>(fn: (state: DealoraPersistedState) => T): T {
 // Catalog & Telemetry Repository (PostgreSQL in Prod; Dev Store Otherwise)
 // =========================================================================
 
-export async function repoGetBrands(): Promise<BrandRecord[]> {
-  if (isPostgresConfigured()) {
-    await ensurePgBootstrapped();
-    return pgGetBrands();
+async function safeCatalogRead<T>(pgRead: () => Promise<T>, fallback: () => T): Promise<T> {
+  if (!isPostgresConfigured()) {
+    return fallback();
   }
-  return getDevState().brands;
+  try {
+    await ensurePgBootstrapped();
+    return await pgRead();
+  } catch (err) {
+    console.error(
+      "[DEALORA] Postgres catalog read failed; serving fallback snapshot:",
+      err instanceof Error ? err.message : err
+    );
+    return fallback();
+  }
+}
+
+export async function repoGetBrands(): Promise<BrandRecord[]> {
+  return safeCatalogRead(pgGetBrands, () => getDevState().brands);
 }
 
 export async function repoGetOffers(): Promise<OfferRecord[]> {
-  if (isPostgresConfigured()) {
-    await ensurePgBootstrapped();
-    return pgGetOffers();
-  }
-  return getDevState().offers;
+  return safeCatalogRead(pgGetOffers, () => getDevState().offers);
 }
 
 export async function repoGetProducts(): Promise<ProductRecord[]> {
-  if (isPostgresConfigured()) {
-    await ensurePgBootstrapped();
-    return pgGetProducts();
-  }
-  return getDevState().products;
+  return safeCatalogRead(pgGetProducts, () => getDevState().products);
 }
 
 export async function repoGetProductById(idOrSlug: string): Promise<ProductRecord | null> {
-  if (isPostgresConfigured()) {
-    await ensurePgBootstrapped();
-    return pgGetProductById(idOrSlug);
-  }
-  return getDevState().products.find((p) => p.id === idOrSlug || p.slug === idOrSlug) ?? null;
+  return safeCatalogRead(
+    () => pgGetProductById(idOrSlug),
+    () => getDevState().products.find((p) => p.id === idOrSlug || p.slug === idOrSlug) ?? null
+  );
 }
 
 export async function repoGetLiveEvents(limit = 24): Promise<LiveUpdateEvent[]> {
-  if (isPostgresConfigured()) {
-    await ensurePgBootstrapped();
-    return pgGetLiveEvents(limit);
-  }
-  return getDevState().liveEvents.slice(0, limit);
+  return safeCatalogRead(
+    () => pgGetLiveEvents(limit),
+    () => getDevState().liveEvents.slice(0, limit)
+  );
 }
 
 export async function repoGetSyncLogs(limit = 60): Promise<SyncRunLog[]> {
-  if (isPostgresConfigured()) {
-    await ensurePgBootstrapped();
-    return pgGetSyncLogs(limit);
-  }
-  return getDevState().syncLogs.slice(0, limit);
+  return safeCatalogRead(
+    () => pgGetSyncLogs(limit),
+    () => getDevState().syncLogs.slice(0, limit)
+  );
 }
 
 export async function repoGetAnalyticsMap(): Promise<
   Record<string, { views: number; saves: number }>
 > {
-  if (isPostgresConfigured()) {
-    await ensurePgBootstrapped();
-    return pgGetAnalyticsMap();
-  }
-  return getDevState().analytics;
+  return safeCatalogRead(pgGetAnalyticsMap, () => getDevState().analytics);
 }
 
 export async function repoGetLastGlobalSyncAt(): Promise<string> {
-  if (isPostgresConfigured()) {
-    await ensurePgBootstrapped();
-    return pgGetLastGlobalSyncAt();
-  }
-  return getDevState().lastGlobalSyncAt;
+  return safeCatalogRead(pgGetLastGlobalSyncAt, () => getDevState().lastGlobalSyncAt);
 }
 
 export async function repoGetCatalogSnapshot(): Promise<{
@@ -324,27 +317,30 @@ export async function repoGetCatalogSnapshot(): Promise<{
   analytics: Record<string, { views: number; saves: number }>;
   lastGlobalSyncAt: string;
 }> {
-  if (isPostgresConfigured()) {
-    await ensurePgBootstrapped();
-    const [brands, offers, products, liveEvents, analytics, lastGlobalSyncAt] = await Promise.all([
-      pgGetBrands(),
-      pgGetOffers(),
-      pgGetProducts(),
-      pgGetLiveEvents(24),
-      pgGetAnalyticsMap(),
-      pgGetLastGlobalSyncAt(),
-    ]);
-    return { brands, offers, products, liveEvents, analytics, lastGlobalSyncAt };
-  }
-  const s = getDevState();
-  return {
-    brands: s.brands,
-    offers: s.offers,
-    products: s.products,
-    liveEvents: s.liveEvents,
-    analytics: s.analytics,
-    lastGlobalSyncAt: s.lastGlobalSyncAt,
-  };
+  return safeCatalogRead(
+    async () => {
+      const [brands, offers, products, liveEvents, analytics, lastGlobalSyncAt] = await Promise.all([
+        pgGetBrands(),
+        pgGetOffers(),
+        pgGetProducts(),
+        pgGetLiveEvents(24),
+        pgGetAnalyticsMap(),
+        pgGetLastGlobalSyncAt(),
+      ]);
+      return { brands, offers, products, liveEvents, analytics, lastGlobalSyncAt };
+    },
+    () => {
+      const s = getDevState();
+      return {
+        brands: s.brands,
+        offers: s.offers,
+        products: s.products,
+        liveEvents: s.liveEvents,
+        analytics: s.analytics,
+        lastGlobalSyncAt: s.lastGlobalSyncAt,
+      };
+    }
+  );
 }
 
 export async function recordProductView(productId: string): Promise<void> {
